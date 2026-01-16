@@ -140,8 +140,8 @@ public class US022 extends TestBaseRapor {
         ArrayList<Double> kontrolListe=new ArrayList<>(urunlerDouble);
         Collections.sort(kontrolListe);
         Assert.assertEquals(kontrolListe, urunlerDouble);
-        extentTest.pass("Kullanıcı basarılı bir sekilde fiyatları dusukten yuksege sıraladı");
-        ReusableMethods.getScreenshot("Fiyatları düsükten yuksege sıralama");
+        extentTest.pass("User successfully ordered the prices ");
+        ReusableMethods.getScreenshot("Order the prices");
     }
     @Test
     public void dropdownaBasıpYuksektenDusuge() throws IOException {
@@ -164,7 +164,7 @@ public class US022 extends TestBaseRapor {
         for (WebElement each:homePage.fiyatListesiFS
         ) {
 
-            String fiyatStr=each.getText().replaceAll("₺","").replaceAll(",","");
+            String fiyatStr=each.getText().replaceAll("$","").replaceAll(".","");
 
             System.out.println(fiyatStr);
             urunlerDoubleYD.add(Double.parseDouble(fiyatStr));
